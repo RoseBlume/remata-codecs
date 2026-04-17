@@ -1,0 +1,4 @@
+[workspace]
+members = ["remata-dav1d"]
+resolver = "3"
+

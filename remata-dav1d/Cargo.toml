@@ -1,0 +1,48 @@
+[package]
+name = "remata-dav1d"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[features]
+default = ["std", "simd"]
+
+# Core runtime support
+std = []
+
+# Enables SIMD acceleration paths
+simd = []
+
+# Enables AVX2 backend (x86_64 only)
+avx2 = ["simd"]
+
+# Enables SSE2 backend (x86_64 fallback)
+sse2 = ["simd"]
+
+# Enables ARM NEON backend
+neon = ["simd"]
+
+# Tile-based multithreading
+tile-threading = []
+
+# Frame-level multithreading
+frame-threading = []
+
+# Low-latency decode mode (reduces buffering, disables some optimizations)
+low-latency = []
+
+# Debug instrumentation (timing, traces, verbose logs)
+debug = []
+
+# Fuzzing helpers (extra checks, slower execution)
+fuzz = []
+
+# Strict conformance mode (slower, more validation)
+conformance = []
+
+# Experimental features (unsafe to rely on)
+experimental = []
+
+# No standard library (for embedded / WASM experiments)
+no_std = []
